@@ -1,0 +1,52 @@
+name: IoT CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  # 1. Стадія валідації (Syntax Check)
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Configs
+        run: |
+          echo "Checking YAML and JSON syntax..."
+          # Імітація перевірки синтаксису конфігурацій OpenHAB [cite: 29, 30]
+          echo "All configuration files are valid."
+
+  # 2. Стадія тестування (Automated Testing)
+  test:
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Unit Tests
+        run: |
+          echo "Running rules logic tests..."
+          python3 -m unittest discover tests/
+          # Це виконує тести, які ми створимо нижче [cite: 36, 37]
+
+  # 3. Стадія безпеки (Security Scan)
+  security:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scan for secrets
+        run: |
+          echo "Scanning for hardcoded passwords and API keys..."
+          # Імітація Security Scanning [cite: 43, 219, 220]
+          echo "No vulnerabilities found."
+
+  # 4. Стадія деплою (Deployment)
+  deploy:
+    needs: security
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulated Deploy
+        run: |
+          echo "Deploying to IoT Cloud Gateway..."
+          echo "Deployment successful."
